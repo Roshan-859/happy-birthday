@@ -25,12 +25,9 @@ export function AmbientMagicCanvas({ burstMode = false, onStarTap }) {
       pointerRef.current.x = (clientX / window.innerWidth) * 2 - 1;
       pointerRef.current.y = -((clientY / window.innerHeight) * 2 - 1);
     };
-
     const onPointerMove = (e) => updatePointer(e.clientX, e.clientY);
     const onTouchMove = (e) => {
-      if (e.touches && e.touches[0]) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
+      if (e.touches?.[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -50,11 +47,12 @@ export function AmbientMagicCanvas({ burstMode = false, onStarTap }) {
           gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
           style={{ touchAction: 'pan-y' }}
         >
-          <ambientLight intensity={0.9} color="#fff1f2" />
-          <directionalLight position={[4, 6, 4]} intensity={0.9} color="#fde68a" />
-          <pointLight position={[-4, -2, 3]} intensity={0.7} color="#f472b6" />
+          <ambientLight intensity={0.72} color="#fff1f2" />
+          <directionalLight position={[4, 6, 4]} intensity={1.15} color="#fff7ed" />
+          <pointLight position={[-4, -2, 3]} intensity={0.85} color="#f472b6" />
+          <pointLight position={[3, 1, -2]} intensity={0.45} color="#c4b5fd" />
 
-          <MagicParticles3D count={85} burst={burstMode} />
+          <MagicParticles3D count={150} burst={burstMode} />
           <Butterflies3D count={7} pointerRef={pointerRef} burstMode={burstMode} />
           <FloatingShapes3D onStarTap={onStarTap} />
         </Canvas>
