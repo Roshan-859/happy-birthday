@@ -4,6 +4,7 @@ import { AmbientMagicCanvas } from './components/three/AmbientMagicCanvas';
 import { OpeningScreen } from './components/OpeningScreen';
 import { CelebrationSection } from './components/CelebrationSection';
 import { MemoryGallery } from './components/MemoryGallery';
+import { HerSpecialMoment } from './components/HerSpecialMoment';
 import { SpecialMessageSection } from './components/SpecialMessageSection';
 import { FinalSurprise } from './components/FinalSurprise';
 
@@ -31,10 +32,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-[100dvh] w-full overflow-x-hidden">
-      {/* Persistent 3D Ambient World: Butterflies, Flowers, Hearts, Interactive Stars & Particles */}
       <AmbientMagicCanvas burstMode={burstMode} onStarTap={handleStarTap} />
-
-      {/* Subtle Star-Tap Toast */}
       <AnimatePresence>
         {starWishToast && (
           <motion.div
@@ -47,8 +45,6 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Main Experience */}
       <AnimatePresence mode="wait">
         {!opened ? (
           <OpeningScreen key="opening" onReveal={handleReveal} />
@@ -62,6 +58,7 @@ export default function App() {
           >
             <CelebrationSection />
             <MemoryGallery />
+            <HerSpecialMoment />
             <SpecialMessageSection />
             <FinalSurprise onReplay={handleReplay} />
           </motion.main>
