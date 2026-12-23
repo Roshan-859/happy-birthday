@@ -29,8 +29,7 @@ export default function App() {
   };
 
   const handleToggleMusic = () => {
-    const next = soundEngine.toggleMusic();
-    setMusicOn(next);
+    setMusicOn((current) => !current);
   };
 
   const handleStarTap = () => {
