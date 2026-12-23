@@ -6,18 +6,14 @@ import { CelebrationSection } from './components/CelebrationSection';
 import { MemoryGallery } from './components/MemoryGallery';
 import { SpecialMessageSection } from './components/SpecialMessageSection';
 import { FinalSurprise } from './components/FinalSurprise';
-import { MusicToggle } from './components/MusicToggle';
-import { soundEngine } from './utils/soundEngine';
 
 export default function App() {
   const [opened, setOpened] = useState(false);
-  const [musicOn, setMusicOn] = useState(false);
   const [burstMode, setBurstMode] = useState(false);
   const [starWishToast, setStarWishToast] = useState(false);
 
   const handleReveal = () => {
     setOpened(true);
-    setMusicOn(soundEngine.isMusicPlaying);
     setBurstMode(true);
     setTimeout(() => setBurstMode(false), 2600);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -26,10 +22,6 @@ export default function App() {
   const handleReplay = () => {
     setOpened(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleToggleMusic = () => {
-    setMusicOn((current) => !current);
   };
 
   const handleStarTap = () => {
@@ -41,9 +33,6 @@ export default function App() {
     <div className="relative min-h-[100dvh] w-full overflow-x-hidden">
       {/* Persistent 3D Ambient World: Butterflies, Flowers, Hearts, Interactive Stars & Particles */}
       <AmbientMagicCanvas burstMode={burstMode} onStarTap={handleStarTap} />
-
-      {/* Music On / Off Floating Control */}
-      <MusicToggle isPlaying={musicOn} onToggle={handleToggleMusic} />
 
       {/* Subtle Star-Tap Toast */}
       <AnimatePresence>
